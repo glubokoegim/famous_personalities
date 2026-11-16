@@ -244,6 +244,12 @@
       "img/suhoj_SU-35_1.jpg",
       "img/suhoj_SU-35.jpg",
       "img/suhoj_SU-57E.jpg"
-    ]
+    ],
+    "extraVideo": {
+      "type": "youtube",
+      "src": "i2U9jFFDaro",
+      "poster": "video/suhoj-video.jpg",
+      "caption": "Видео о П.О. Сухом"
+    }
   }
 ]

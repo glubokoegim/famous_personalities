@@ -82,46 +82,65 @@
 
       let extraVideoHTML = '';
       if (author.extraVideo) {
-        let extraSubsHTML = '';
-        let extraCcMenuHTML = '<button class="vid-cc-opt" data-lang="off">Выкл</button>';
-        if (author.extraVideo.subs && author.extraVideo.subs.length > 0) {
-          author.extraVideo.subs.forEach(sub => {
-            extraSubsHTML += `<track kind="subtitles" srclang="${sub.lang}" label="${sub.label}" src="${sub.src}">`;
-            extraCcMenuHTML += `<button class="vid-cc-opt" data-lang="${sub.lang}">${sub.label}</button>`;
-          });
-        }
+        if (author.extraVideo.type === 'youtube') {
+          extraVideoHTML = `
+            <section class="scroll-section">
+              <div class="scroll-sec-head"><span class="ssh-orn">&#9654;</span><h3>Видео</h3><div class="ssh-line"></div></div>
+              <div class="scroll-video">
+                <iframe class="sv-player sv-youtube" 
+                  src="https://www.youtube.com/embed/${author.extraVideo.src}?enablejsapi=1" 
+                  srcdoc="<style>*{padding:0;margin:0;overflow:hidden}html,body{height:100%}img{position:absolute;width:100%;height:100%;top:0;bottom:0;margin:auto;object-fit:cover;} .play-btn{position:absolute;width:54px;height:54px;background:rgba(248,242,230,0.88);border:2.5px solid #9B1C1C;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 28px rgba(0,0,0,0.6);transition:all 0.25s;} .play-btn:hover{transform:translate(-50%,-50%) scale(1.12);background:#9B1C1C;} .play-btn:hover span{color:#F8F2E6;} .play-btn span{color:#9B1C1C;font-size:18px;padding-left:4px;}</style><a href='https://www.youtube.com/embed/${author.extraVideo.src}?autoplay=1&enablejsapi=1'><img src='${author.extraVideo.poster}' alt=''><div class='play-btn'><span>▶</span></div></a>"
+                  title="${author.extraVideo.caption || 'Видео'}" 
+                  frameborder="0" 
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div class="sv-caption">${author.extraVideo.caption || ''}</div>
+            </section>
+          `;
+        } else {
+          let extraSubsHTML = '';
+          let extraCcMenuHTML = '<button class="vid-cc-opt" data-lang="off">Выкл</button>';
+          if (author.extraVideo.subs && author.extraVideo.subs.length > 0) {
+            author.extraVideo.subs.forEach(sub => {
+              extraSubsHTML += `<track kind="subtitles" srclang="${sub.lang}" label="${sub.label}" src="${sub.src}">`;
+              extraCcMenuHTML += `<button class="vid-cc-opt" data-lang="${sub.lang}">${sub.label}</button>`;
+            });
+          }
 
-        extraVideoHTML = `
-          <section class="scroll-section">
-            <div class="scroll-sec-head"><span class="ssh-orn">&#9654;</span><h3>Видео</h3><div class="ssh-line"></div></div>
-            <div class="scroll-video" data-default-sub="ru">
-              <video class="sv-player" src="${author.extraVideo.src}" poster="${author.extraVideo.poster}" preload="none" playsinline>
-                ${extraSubsHTML}
-              </video>
-              <div class="sv-layer">
-                <div class="vid-center-btn is-play"><span class="vcb-icon">&#9654;</span></div>
-                <div class="vid-controls vid-controls--hidden">
-                  <div class="vid-progress-wrap">
-                    <div class="vid-progress-bar"><div class="vid-progress-fill"></div><div class="vid-progress-thumb"></div></div>
-                  </div>
-                  <div class="vid-controls-row">
-                    <span class="vid-time">0:00 / 0:00</span>
-                    <div class="vid-controls-right">
-                      ${extraSubsHTML ? `
-                      <div class="vid-cc-wrap">
-                        <button class="vid-ctrl-btn vid-cc-btn" title="Субтитры">CC</button>
-                        <div class="vid-cc-menu vid-cc-menu--hidden">${extraCcMenuHTML}</div>
-                      </div>` : ''}
-                      <button class="vid-ctrl-btn vid-vol-btn" title="Звук">&#128266;</button>
-                      <button class="vid-ctrl-btn vid-fs-btn" title="Полный экран">&#x26F6;</button>
+          extraVideoHTML = `
+            <section class="scroll-section">
+              <div class="scroll-sec-head"><span class="ssh-orn">&#9654;</span><h3>Видео</h3><div class="ssh-line"></div></div>
+              <div class="scroll-video" data-default-sub="ru">
+                <video class="sv-player" src="${author.extraVideo.src}" poster="${author.extraVideo.poster}" preload="none" playsinline>
+                  ${extraSubsHTML}
+                </video>
+                <div class="sv-layer">
+                  <div class="vid-center-btn is-play"><span class="vcb-icon">&#9654;</span></div>
+                  <div class="vid-controls vid-controls--hidden">
+                    <div class="vid-progress-wrap">
+                      <div class="vid-progress-bar"><div class="vid-progress-fill"></div><div class="vid-progress-thumb"></div></div>
+                    </div>
+                    <div class="vid-controls-row">
+                      <span class="vid-time">0:00 / 0:00</span>
+                      <div class="vid-controls-right">
+                        ${extraSubsHTML ? `
+                        <div class="vid-cc-wrap">
+                          <button class="vid-ctrl-btn vid-cc-btn" title="Субтитры">CC</button>
+                          <div class="vid-cc-menu vid-cc-menu--hidden">${extraCcMenuHTML}</div>
+                        </div>` : ''}
+                        <button class="vid-ctrl-btn vid-vol-btn" title="Звук">&#128266;</button>
+                        <button class="vid-ctrl-btn vid-fs-btn" title="Полный экран">&#x26F6;</button>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="sv-caption">${author.extraVideo.caption}</div>
-          </section>
-        `;
+              <div class="sv-caption">${author.extraVideo.caption}</div>
+            </section>
+          `;
+        }
       }
 
       const rightPage = document.createElement('div');
